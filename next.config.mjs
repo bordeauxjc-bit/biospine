@@ -74,8 +74,42 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
+  /**
+   * Image optimizer settings, tuned for Vercel's image transformation limit.
+   *
+   * The Hobby plan includes 5,000 image transformations a month and pauses
+   * optimization for 30 days past that. Every (width x format) variant is its
+   * own transformation, so the levers are (a) how many variants each image
+   * fans out into, and (b) how often each one is re-generated. Every value
+   * below exists to shrink one of those two numbers.
+   *
+   * formats: webp only (Next 16's own default). Serving avif AND webp means the
+   *   optimizer produces two separate objects per width, because the format is
+   *   picked per request from the Accept header, so both get generated. AVIF
+   *   is roughly 25% smaller per file but doubles the transformation count,
+   *   and it costs far more optimizer CPU per encode.
+   *
+   * deviceSizes / imageSizes: Next's defaults produce 8 + 7 = 15 candidate
+   *   widths, and the seven photos on this site each landed on ~10 of them.
+   *   Every photo is rendered inside a layout container that caps at 1240px
+   *   (tailwind.config.ts), so the real boxes are small: the 4-up office
+   *   gallery is ~272 CSS px per photo, the /about portrait ~464 CSS px. The
+   *   widths below cover every real request (828 is the widest a DPR-3 phone
+   *   asks for at 50vw; 1920 stays for the mobile 100vw branch) and cut the
+   *   typical srcset from ~10 widths to 5.
+   *
+   * minimumCacheTTL: this value becomes the max-age on /_next/image responses,
+   *   so Next's 14400s (4h) default lets every optimized variant expire and be
+   *   re-generated up to six times a day. 30 days cuts that about 180x. Not a
+   *   year: these URLs are not content-hashed and photos here have been
+   *   replaced in place before (waiting-room.jpg), so a long max-age would keep
+   *   a replaced photo stale in returning browsers.
+   */
   images: {
-    formats: ['image/avif', 'image/webp'],
+    formats: ['image/webp'],
+    deviceSizes: [640, 828, 1200, 1920],
+    imageSizes: [64, 128, 256],
+    minimumCacheTTL: 2592000,
     remotePatterns: [],
   },
   async redirects() {
@@ -95,6 +129,26 @@ const nextConfig = {
   },
   async headers() {
     return [
+      {
+        /**
+         * Browser caching for the static photos in public/images.
+         *
+         * Next serves public/ with `max-age=0, must-revalidate`, so returning
+         * visitors re-request every photo. This keeps them fresh for a day,
+         * then serves stale for up to a week while revalidating.
+         *
+         * Deliberately short and NOT `immutable`: these filenames are not
+         * content hashed, so a long max-age would pin a replaced photo in
+         * browsers that already visited.
+         */
+        source: '/images/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=86400, stale-while-revalidate=604800',
+          },
+        ],
+      },
       {
         source: '/:path*',
         headers: [

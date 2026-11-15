@@ -18,6 +18,21 @@ import { siteConfig } from '@/lib/site-config';
 
 type Params = { slug: string };
 
+/**
+ * Only the slugs returned by generateStaticParams exist. Anything else is a
+ * static 404 served from the CDN instead of a function invocation.
+ *
+ * Safe because getAllSlugs() reads content/blog off the filesystem at build
+ * time: there is no CMS, database or runtime fetch behind this route, so every
+ * valid slug is known at build. Without this, each unique junk URL a scanner
+ * probes under /blog/ renders on compute and returns notFound() -- a paid
+ * invocation plus origin transfer for a 404 that can never be cached away.
+ *
+ * Tradeoff: publishing a new post requires a deploy. Already true, since the
+ * posts live in this repo.
+ */
+export const dynamicParams = false;
+
 export async function generateStaticParams(): Promise<Params[]> {
   return getAllSlugs().map((slug) => ({ slug }));
 }

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { CalendarDays, CheckCircle2, Phone } from 'lucide-react';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -55,7 +56,7 @@ export default function AutoAccidentInjuryPage() {
     <>
       <PageHeader
         eyebrow="Auto accident care"
-        title="Post-collision injury care in Lake City, SC"
+        title="Car accident injury care in Lake City, SC"
         description="Evaluation and conservative treatment for whiplash, neck and back pain, headaches, and movement problems after a collision."
         booking
         crumbs={[
@@ -69,10 +70,12 @@ export default function AutoAccidentInjuryPage() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <SectionHeading
-              eyebrow="A documented starting point"
-              title="Get the injury evaluated, not guessed at"
+              title="What happens after a car accident?"
               description="Symptoms can change during the first days after a collision. A focused examination creates a clinical baseline and helps determine whether chiropractic care, imaging, or referral is the appropriate next step."
             />
+            <Link href="/conditions/whiplash" className="inline-flex min-h-11 items-center text-brand-green-dark underline underline-offset-4">
+              Whiplash symptoms and urgent warning signs
+            </Link>
           </div>
           <div className="lg:col-span-7">
             <h3 className="label-muted">What the visit can include</h3>

@@ -17,11 +17,11 @@ export function Footer() {
         Footer
       </h2>
 
-      <div className="container py-16 lg:py-20">
+      <div className="container py-10 lg:py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12">
           <div className="lg:col-span-4">
             <Logo variant="light" />
-            <p className="mt-6 max-w-sm text-[0.9375rem] leading-relaxed text-slate-400">
+            <p className="mt-6 max-w-sm text-[0.9375rem] leading-relaxed text-slate-300">
               Chiropractic care and DOT physicals for Lake City, Florence
               County, and South Carolina&rsquo;s Pee Dee region.
             </p>
@@ -46,7 +46,7 @@ export function Footer() {
                 href={directionsUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-slate-400 hover:text-white transition-colors"
+                className="block text-slate-300 hover:text-white transition-colors"
               >
                 {siteConfig.address.street}
                 <br />
@@ -61,7 +61,7 @@ export function Footer() {
               </a>
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="block break-words text-slate-400 transition-colors hover:text-white"
+                className="block break-words text-slate-300 transition-colors hover:text-white"
               >
                 {siteConfig.email}
               </a>
@@ -76,7 +76,7 @@ export function Footer() {
                   key={h.day}
                   className="flex items-baseline justify-between gap-4"
                 >
-                  <span className="text-slate-400">{h.day}</span>
+                  <span className="text-slate-300">{h.day}</span>
                   <span
                     aria-hidden
                     className="flex-1 border-b border-dotted border-white/15 translate-y-[-0.2em]"
@@ -84,7 +84,7 @@ export function Footer() {
                   <span
                     className={
                       h.isClosed
-                        ? 'text-slate-400'
+                        ? 'text-slate-300'
                         : 'text-slate-200 tabular-nums'
                     }
                   >
@@ -97,7 +97,7 @@ export function Footer() {
         </div>
 
         <nav
-          className="mt-14 border-t border-white/12 pt-7"
+          className="mt-8 border-t border-white/12 pt-7"
           aria-label="Footer navigation"
         >
           <ul className="flex flex-wrap gap-x-7 gap-y-3 text-[0.9375rem]">
@@ -105,32 +105,25 @@ export function Footer() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-slate-400 hover:text-white transition-colors"
+                  className="text-slate-300 hover:text-white transition-colors"
                 >
                   {item.label}
                 </Link>
               </li>
             ))}
-            <li>
-              <Link
-                href="/locations/lake-city"
-                className="text-slate-400 transition-colors hover:text-white"
-              >
-                Lake City Office
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/services/dot-physicals"
-                className="text-slate-400 transition-colors hover:text-white"
-              >
-                DOT Physicals
-              </Link>
-            </li>
+            {[
+              ['/conditions', 'Conditions'],
+              ['/blog', 'Patient guides'],
+              ['/insurance-and-costs', 'Insurance & fees'],
+            ].map(([href, label]) => (
+              <li key={href}>
+                <Link href={href} className="text-slate-300 hover:text-white">{label}</Link>
+              </li>
+            ))}
             <li>
               <Link
                 href="/services/class-iv-laser-therapy"
-                className="text-slate-400 transition-colors hover:text-white"
+                className="text-slate-300 transition-colors hover:text-white"
               >
                 Class IV Laser Therapy
               </Link>
@@ -138,7 +131,7 @@ export function Footer() {
             <li>
               <Link
                 href="/services/back-neck-pain"
-                className="text-slate-400 transition-colors hover:text-white"
+                className="text-slate-300 transition-colors hover:text-white"
               >
                 Back &amp; Neck Pain
               </Link>
@@ -146,7 +139,7 @@ export function Footer() {
             <li>
               <Link
                 href="/services/headache-migraine-care"
-                className="text-slate-400 transition-colors hover:text-white"
+                className="text-slate-300 transition-colors hover:text-white"
               >
                 Neck Pain &amp; Headaches
               </Link>
@@ -154,7 +147,7 @@ export function Footer() {
             <li>
               <Link
                 href="/areas-we-serve"
-                className="text-slate-400 transition-colors hover:text-white"
+                className="text-slate-300 transition-colors hover:text-white"
               >
                 Areas We Serve
               </Link>
@@ -162,7 +155,7 @@ export function Footer() {
             <li>
               <Link
                 href="/reviews"
-                className="text-slate-400 transition-colors hover:text-white"
+                className="text-slate-300 transition-colors hover:text-white"
               >
                 Patient Reviews
               </Link>
@@ -170,7 +163,7 @@ export function Footer() {
             <li>
               <Link
                 href="/privacy"
-                className="text-slate-400 transition-colors hover:text-white"
+                className="text-slate-300 transition-colors hover:text-white"
               >
                 Privacy
               </Link>
@@ -178,7 +171,7 @@ export function Footer() {
           </ul>
         </nav>
 
-        <div className="mt-8 border-t border-white/12 pt-7 flex flex-col sm:flex-row justify-between gap-3 text-[0.8125rem] text-slate-400">
+        <div className="mt-8 border-t border-white/12 pt-7 flex flex-col sm:flex-row justify-between gap-3 text-[0.8125rem] text-slate-300">
           <p>
             © {year} {siteConfig.legalName}. All rights reserved.
           </p>
@@ -188,7 +181,7 @@ export function Footer() {
           </p>
         </div>
 
-        <p className="mt-6 max-w-3xl text-[0.8125rem] leading-relaxed text-slate-400">
+        <p className="mt-6 max-w-3xl text-[0.8125rem] leading-relaxed text-slate-300">
           The information on this website is for general informational purposes
           only and does not constitute medical advice. For a medical emergency,
           call 911. Individual results vary and depend on condition, adherence

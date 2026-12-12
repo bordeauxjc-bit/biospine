@@ -13,9 +13,8 @@ export function LocationSection() {
   return (
     <Section tone="white" id="visit">
       <SectionHeading
-        eyebrow="Plan your visit"
-        title="Chiropractic care on John Street in Lake City"
-        description="Easy to reach, easy to park, and open weekdays by appointment. Look for the brick building with the BioSpine logo on the door."
+        title="Hours and directions to 214 John Street"
+        description="Look for the BioSpine logo on the glass door in Lake City. The office has wheelchair-accessible parking and an accessible entrance."
       />
 
       <div className="grid lg:grid-cols-12 gap-8 lg:gap-14">
@@ -51,9 +50,12 @@ export function LocationSection() {
                 >
                   Get directions
                 </a>
-                <div className="mt-5">
+                <div className="mt-5 flex flex-wrap gap-3">
                   <LinkButton href="/locations/lake-city" variant="outline" size="sm">
                     Lake City office details
+                  </LinkButton>
+                  <LinkButton href="/areas-we-serve" variant="quiet" size="sm">
+                    Directions from nearby towns
                   </LinkButton>
                 </div>
               </dd>
@@ -69,7 +71,7 @@ export function LocationSection() {
                   {siteConfig.phone}
                 </a>
                 <p className="mt-2 text-sm text-slate-500 leading-relaxed">
-                  Call to book or to check whether we take your plan.
+                  Call to confirm your visit time and insurance before you travel.
                 </p>
               </dd>
             </div>

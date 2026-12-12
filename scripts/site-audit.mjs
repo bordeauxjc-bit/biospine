@@ -32,9 +32,17 @@ const pages = [];
 const htmlByPath = new Map();
 const linksByPath = new Map();
 const issues = [];
+const descriptions = new Map();
 
 if (sitemapResponse.response.status !== 200) {
   issues.push(`Sitemap returned ${sitemapResponse.response.status}`);
+}
+if (!uniquePaths.includes('/')) issues.push('Sitemap is missing the home page');
+for (const url of sitemapUrls) {
+  const target = new URL(url);
+  if (target.origin !== canonicalOrigin || target.search || target.hash) {
+    issues.push(`Sitemap contains a noncanonical URL: ${url}`);
+  }
 }
 if (sitemapPaths.length !== uniquePaths.length) {
   issues.push('Sitemap contains duplicate URLs');
@@ -62,21 +70,41 @@ for (const pathname of uniquePaths) {
     html,
     /<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi,
   );
-  const schemaErrors = [];
+  const schemas = [];
   for (const [, value] of jsonLd) {
     try {
-      JSON.parse(value);
+      schemas.push(...[JSON.parse(value)].flat());
     } catch {
-      schemaErrors.push('Invalid JSON-LD');
+      issues.push(`${pathname} contains invalid JSON-LD`);
+    }
+  }
+
+  const clinic = schemas.find((node) => node?.['@type'] === 'MedicalClinic');
+  if (clinic?.['@id'] !== `${canonicalOrigin}/#business` ||
+      !clinic.address?.streetAddress || !clinic.telephone || !clinic.hasMap) {
+    issues.push(`${pathname} is missing clinic information`);
+  }
+  if (pathname.startsWith('/services/')) {
+    const serviceId = `${canonicalOrigin}${pathname}#service`;
+    const offered = clinic?.hasOfferCatalog?.itemListElement?.some(
+      (offer) => offer.itemOffered?.['@id'] === serviceId,
+    );
+    if (!offered || !schemas.some((node) => node?.['@id'] === serviceId &&
+        node.provider?.['@id'] === clinic?.['@id'])) {
+      issues.push(`${pathname} does not match the clinic's service catalog`);
     }
   }
 
   const hrefs = matches(html, /<a\b[^>]+href=["']([^"']+)["']/gi).map(
-    (match) => match[1],
+    (match) => match[1].replaceAll('&amp;', '&'),
   );
+  if (!hrefs.includes(`tel:${clinic?.telephone}`) ||
+      !hrefs.includes(clinic?.potentialAction?.target)) {
+    issues.push(`${pathname} has inconsistent phone or booking links`);
+  }
   const internalLinks = hrefs
     .filter((href) => !/^(mailto:|tel:|javascript:)/i.test(href))
-    .map((href) => new URL(href, canonicalOrigin))
+    .map((href) => new URL(href, canonicalOrigin + pathname))
     .filter((url) => url.origin === canonicalOrigin)
     .map((url) => `${url.pathname}${url.hash}`);
   linksByPath.set(pathname, internalLinks);
@@ -96,7 +124,14 @@ for (const pathname of uniquePaths) {
   if (imagesMissingAlt.length) {
     issues.push(`${pathname} has ${imagesMissingAlt.length} image(s) without alt`);
   }
-  if (schemaErrors.length) issues.push(`${pathname} contains invalid JSON-LD`);
+  if (description && descriptions.has(description)) {
+    issues.push(pathname + ' shares a description with ' + descriptions.get(description));
+  }
+  descriptions.set(description, pathname);
+  const robotsTags = matches(html, /<meta[^>]+name=["'](?:robots|googlebot)["'][^>]*>/gi);
+  if (/\b(noindex|none)\b/i.test([response.headers.get('x-robots-tag'), ...robotsTags].join(' '))) {
+    issues.push(pathname + ' is blocked from indexing');
+  }
 
   pages.push({
     pathname,
@@ -119,15 +154,16 @@ for (const [title, group] of titleGroups) {
 }
 
 const checkedTargets = new Map();
+const statuses = new Map(pages.map((page) => [page.pathname, page.status]));
 for (const [source, links] of linksByPath) {
   for (const link of links) {
     const targetUrl = new URL(link, canonicalOrigin);
     const targetPath = targetUrl.pathname;
     if (!checkedTargets.has(targetPath)) {
-      checkedTargets.set(targetPath, (await get(targetPath)).response.status);
+      checkedTargets.set(targetPath, statuses.get(targetPath) ?? (await get(targetPath)).response.status);
     }
     const status = checkedTargets.get(targetPath);
-    if (status >= 400) issues.push(`${source} links to ${targetPath} (${status})`);
+    if (status !== 200) issues.push(`${source} links to ${targetPath} (${status})`);
 
     if (targetUrl.hash && htmlByPath.has(targetPath)) {
       const id = decodeURIComponent(targetUrl.hash.slice(1));
@@ -159,6 +195,10 @@ const robots = await get('/robots.txt');
 if (robots.response.status !== 200) issues.push(`robots.txt returned ${robots.response.status}`);
 if (/Disallow:\s*\/_next\//i.test(robots.html)) {
   issues.push('robots.txt blocks /_next/ assets');
+}
+
+if (!robots.html.includes(`Sitemap: ${canonicalOrigin}/sitemap.xml`)) {
+  issues.push('robots.txt is missing the canonical sitemap');
 }
 
 const missingPage = await get('/quality-gate-not-a-real-page');

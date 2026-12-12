@@ -15,7 +15,7 @@ import {
 } from '@/lib/site-config';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Contact & Location',
+  title: 'Contact & Book Dr. Jordan in Lake City, SC',
   description: `Book with Dr. Chucky Jordan on Zocdoc, call ${siteConfig.phone}, or contact BioSpine at 214 John Street in Lake City, SC.`,
   path: '/contact',
 });
@@ -28,44 +28,31 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Contact"
-        title="Book a visit at BioSpine in Lake City"
-        description={`Choose an appointment time on Zocdoc or call ${siteConfig.phone}. New and returning patients are welcome at 214 John Street.`}
-        booking
+        title="Book a visit in Lake City"
+        description={`Choose a time with Dr. Jordan on Zocdoc. All visits are at ${siteConfig.address.full}.`}
         crumbs={[
           { label: 'Home', href: '/' },
           { label: 'Contact', href: '/contact' },
         ]}
-      />
+      >
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <BookingButton placement="contact" size="lg">Book a new patient visit</BookingButton>
+          <BookingButton placement="contact" size="lg" patientType="existing" variant="outline">Book a return visit</BookingButton>
+        </div>
+        <a className="mt-4 inline-flex min-h-11 items-center gap-2 font-medium text-brand-green-dark underline underline-offset-4" href={`tel:${siteConfig.phoneE164}`}><Phone className="h-4 w-4" aria-hidden />Call {siteConfig.phone}</a>
+      </PageHeader>
 
       <Section tone="white" id="appointment-form">
         <div className="grid lg:grid-cols-5 gap-10 lg:gap-14">
           <div className="lg:col-span-3">
-            <div className="mb-10 rounded-sm border border-brand-green/25 bg-brand-cream p-6 sm:p-8">
-              <h2 className="!mt-0 !text-3xl">Choose your appointment time</h2>
-              <p className="mt-3 text-base leading-relaxed text-slate-700">
-                Open Dr. Jordan&rsquo;s Zocdoc schedule, choose your visit reason,
-                and enter your insurance or self-pay preference. Select the
-                patient type that fits your visit.
-              </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <BookingButton placement="contact">Book a new patient visit</BookingButton>
-                <BookingButton placement="contact" patientType="existing" variant="outline">Book a return visit</BookingButton>
-              </div>
-              <p className="mt-4 text-sm text-slate-600">
-                Scheduling opens on Zocdoc. Call the office if you need help
-                finding a time or confirming coverage.
-              </p>
-            </div>
             <h2 className="!text-3xl !mt-0">
               {formEnabled ? 'Prefer the office to contact you?' : 'Contact the office directly'}
             </h2>
             {formEnabled ? (
               <>
                 <p className="mt-3 text-slate-600">
-                  Send an appointment request below. The team will follow up
-                  during office hours to arrange a time. A form request is
-                  confirmed when the office contacts you.
+                  Use this form to request a callback. Your appointment is confirmed
+                  when the office contacts you during business hours.
                 </p>
                 <div className="mt-8">
                   <ContactForm accessKey={accessKey} />

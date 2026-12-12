@@ -17,9 +17,9 @@ import { staticPageClinicalSources } from '@/lib/clinical-sources';
 import { siteConfig } from '@/lib/site-config';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Focused Shockwave Therapy (ESWT) in Lake City, SC',
+  title: 'Shockwave Therapy for Heel & Tendon Pain | Lake City, SC',
   description:
-    'Focused ESWT at BioSpine in Lake City, SC, for stubborn plantar fascia, elbow, Achilles, and calcific shoulder tendon pain after screening.',
+    'Ask Dr. Jordan about focused shockwave therapy for persistent heel, Achilles or elbow pain in Lake City, South Carolina. See what a session involves.',
   path: '/services/shockwave-therapy',
 });
 
@@ -111,7 +111,7 @@ const faqs = [
   {
     question: 'Is this the same as the shockwave I was offered somewhere else?',
     answer:
-      'Possibly not. Most clinics use a radial unit, which spreads a pressure wave outward from the head and works best on tissue near the surface. We use a focused unit, which concentrates its energy at a set depth so it reaches deeper targets like a calcified shoulder or a gluteal tendon. Both are legitimate treatments and radial does well on plantar fasciitis and tennis elbow. If you had a course elsewhere that did nothing, ask which type it was, because that alone can be the reason.',
+      'BioSpine uses a focused device. If you have already tried shockwave therapy, bring any records showing the device used, the area treated and your response. Dr. Jordan can explain how the proposed treatment compares.',
   },
   {
     question: 'Are there side effects?',
@@ -136,7 +136,7 @@ export default function ShockwaveTherapyPage() {
       <PageHeader
         eyebrow="Shockwave therapy"
         title="Focused shockwave therapy in Lake City, SC"
-        description="A non-surgical option for tendon and soft-tissue pain that has outlasted rest, ice, and time. Available at our Lake City office."
+        description="Dr. Jordan evaluates persistent heel, elbow and Achilles pain at the John Street office before recommending focused shockwave therapy (ESWT)."
         booking
         crumbs={[
           { label: 'Home', href: '/' },

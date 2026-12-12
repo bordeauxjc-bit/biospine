@@ -7,6 +7,7 @@ type BuildMetadataInput = {
   path?: string;
   ogImage?: string;
   noindex?: boolean;
+  article?: { date: string; updated?: string };
 };
 
 /**
@@ -19,6 +20,7 @@ export function buildMetadata({
   path = '/',
   ogImage,
   noindex = false,
+  article,
 }: BuildMetadataInput): Metadata {
   const url = `${siteConfig.url}${path}`;
   const fullTitle =
@@ -40,7 +42,9 @@ export function buildMetadata({
       url,
       siteName: siteConfig.name,
       locale: 'en_US',
-      type: 'website',
+      ...(article
+        ? { type: 'article' as const, publishedTime: article.date, modifiedTime: article.updated ?? article.date }
+        : { type: 'website' as const }),
       images: [
         {
           url: image,

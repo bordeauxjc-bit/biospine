@@ -27,7 +27,7 @@ export function FaqList({
             </span>
             <span
               aria-hidden
-              className="mt-1 shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-45"
+              className="mt-1 shrink-0 text-brand-green transition-transform duration-200 group-open:rotate-45"
             >
               <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
                 <path

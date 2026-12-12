@@ -2,8 +2,6 @@
  * Single source of truth for all business information.
  * Update values here to propagate across the entire site (Header, Footer, SEO,
  * JSON-LD schemas, contact page, sitemap, etc.).
- *
- * TODO before launch: confirm the "TODO: confirm with client" items below.
  */
 
 export const siteConfig = {
@@ -12,7 +10,7 @@ export const siteConfig = {
   shortName: 'BioSpine',
   tagline: 'Chiropractic Care in Lake City, SC',
   description:
-    'Dr. Chucky S. Jordan, D.C. provides chiropractic care and DOT physicals for Lake City, Florence County, and South Carolina’s Pee Dee region.',
+    'Book a chiropractic visit or DOT physical with Dr. Chucky Jordan at 214 John St, Lake City, SC. Call 843-713-0669 for fees, insurance or scheduling.',
 
   url:
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ??
@@ -33,10 +31,10 @@ export const siteConfig = {
     full: '214 John St, Lake City, SC 29560',
   },
 
-  // Geo for 214 John St, geocoded to an exact house-number match in OSM.
+  // BioSpine's Google Maps pin (CID 3657180964230355155), checked December 2026.
   geo: {
-    latitude: 33.8746,
-    longitude: -79.7586,
+    latitude: 33.8742126,
+    longitude: -79.7574349,
   },
 
   // Hours (confirmed: usually 9 AM to 5 PM)
@@ -83,6 +81,7 @@ export const siteConfig = {
   // Social & external profiles
   social: {
     facebook: 'https://www.facebook.com/BiospineHealth/',
+    practice: 'https://www.zocdoc.com/practice/biospine-health-and-wellness-75878',
   },
   reviews: {
     google: 'https://www.google.com/maps?cid=3657180964230355155',
@@ -193,16 +192,15 @@ export const siteConfig = {
 
   // Primary navigation
   nav: [
-    { href: '/', label: 'Home' },
-    { href: '/about', label: 'About' },
     { href: '/services', label: 'Services' },
-    { href: '/conditions', label: 'Conditions' },
+    { href: '/services/dot-physicals', label: 'DOT Physicals' },
+    { href: '/about', label: 'Dr. Jordan' },
     { href: '/new-patients', label: 'New Patients' },
-    { href: '/blog', label: 'Blog' },
+    { href: '/locations/lake-city', label: 'Hours & Directions' },
     { href: '/contact', label: 'Contact' },
   ],
 
-  // Area served, for LocalBusiness schema
+  // Starting points for directions. Only Lake City has a clinic.
   areaServed: [
     'Lake City, SC',
     'Florence, SC',
@@ -213,7 +211,6 @@ export const siteConfig = {
     'Scranton, SC',
     'Coward, SC',
     'Johnsonville, SC',
-    'Pee Dee region',
   ],
 } as const;
 
@@ -223,10 +220,14 @@ export type SiteConfig = typeof siteConfig;
 export const displayPhone = (phone: string = siteConfig.phone) => phone;
 
 // Helper: Google Maps directions URL
-export const directionsUrl = () =>
-  `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-    siteConfig.address.full,
-  )}`;
+export const directionsUrl = (origin?: (typeof siteConfig.areaServed)[number]) => {
+  const params = new URLSearchParams({ api: '1', destination: siteConfig.address.full });
+  if (origin) {
+    params.set('origin', origin);
+    params.set('travelmode', 'driving');
+  }
+  return `https://www.google.com/maps/dir/?${params}`;
+};
 
 // Helper: Google Maps embed URL (keyless, uses standard embed)
 export const mapEmbedUrl = () =>

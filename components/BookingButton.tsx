@@ -34,7 +34,7 @@ export function BookingButton({
       href={patientType === 'existing' ? siteConfig.returningPatientAppointmentUrl : siteConfig.appointmentUrl}
       external
       data-booking-placement={placement}
-      aria-label={props['aria-label'] ?? `Book ${patientType === 'existing' ? 'a return visit' : 'an appointment'} on Zocdoc (opens in a new tab)`}
+      aria-label={props['aria-label'] ?? `${typeof children === 'string' ? children : 'Book on Zocdoc'} (opens in a new tab)`}
     >
       {children}
     </LinkButton>

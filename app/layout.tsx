@@ -44,23 +44,8 @@ export const metadata: Metadata = {
     path: '/',
   }),
   applicationName: siteConfig.name,
-  authors: [{ name: siteConfig.doctor.fullName }],
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
   generator: 'Next.js',
-  keywords: [
-    'chiropractor Lake City SC',
-    'chiropractic care Lake City',
-    'back pain Lake City SC',
-    'headache relief South Carolina',
-    'sports injury chiropractor',
-    'Dr. Chucky Jordan',
-    'BioSpine Health and Wellness',
-    'spinal adjustment Lake City',
-    'Florence SC chiropractor',
-    'Kingstree chiropractor',
-    'DOT physical Lake City SC',
-    'CDL medical exam South Carolina',
-    'certified medical examiner Lake City SC',
-  ],
   referrer: 'origin-when-cross-origin',
   icons: {
     icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
@@ -73,7 +58,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#101614' },
+    { media: '(prefers-color-scheme: dark)', color: '#112c45' },
   ],
   width: 'device-width',
   initialScale: 1,

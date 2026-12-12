@@ -1,46 +1,24 @@
-/**
- * Slim masthead band under the hero.
- *
- * No icon tiles: four facts, divided by hairlines, set like a printed
- * standfirst. The dark ground gives the light hero something to sit on.
- */
-export function TrustBar() {
-  const items = [
-    {
-      label: 'New patients',
-      text: 'View appointment times and book on Zocdoc.',
-    },
-    {
-      label: 'Before your visit',
-      text: 'Call to confirm any referral or coverage rules for your plan.',
-    },
-    {
-      label: 'Insurance',
-      text: 'Medicare accepted. Call to confirm any other coverage.',
-    },
-    {
-      label: 'Where we serve',
-      text: 'Lake City, Florence, Kingstree and the Pee Dee.',
-    },
-  ];
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
+const links = [
+  ['/new-patients', 'Your first visit'],
+  ['/insurance-and-costs', 'Insurance & fees'],
+  ['/services/dot-physicals#dot-paperwork', 'DOT forms'],
+  ['/locations/lake-city', 'Hours & directions'],
+];
+
+export function TrustBar() {
   return (
-    <div className="bg-brand-ink text-white">
-      <div className="container py-10 sm:py-12">
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-8 sm:gap-y-10 sm:gap-x-10 lg:gap-x-0">
-          {items.map((item) => (
-            <li
-              key={item.label}
-              className="border-t border-white/15 pt-5 first:border-t-0 first:pt-0 sm:border-t-0 sm:pt-0 lg:border-l lg:border-white/15 lg:pl-10 lg:first:border-l-0 lg:first:pl-0"
-            >
-              <p className="label-light">{item.label}</p>
-              <p className="mt-2.5 text-base leading-relaxed text-slate-300">
-                {item.text}
-              </p>
-            </li>
-          ))}
-        </ul>
+    <nav aria-label="Plan your visit" className="bg-brand-ink text-white">
+      <div className="container grid grid-cols-2 gap-x-5 py-2 sm:gap-x-8 md:grid-cols-4 md:py-4">
+        {links.map(([href, label]) => (
+          <Link key={href} href={href}
+            className="group flex min-h-14 items-center justify-between gap-1 border-white/20 py-2 text-[0.94rem] font-medium hover:underline max-md:[&:nth-child(-n+2)]:border-b sm:text-lg md:border-l md:pl-5 md:first:border-0 md:first:pl-0 lg:pl-8">
+            {label} <ArrowRight aria-hidden className="h-4 w-4 shrink-0 text-brand-leaf transition-transform group-hover:translate-x-1" />
+          </Link>
+        ))}
       </div>
-    </div>
+    </nav>
   );
 }

@@ -18,7 +18,7 @@ import { siteConfig } from '@/lib/site-config';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'New Patients',
+  title: 'First Chiropractic Visit in Lake City, SC',
   description:
     'What to bring and expect at your first BioSpine chiropractic visit in Lake City, SC, including the exam, timing, insurance questions, and consent.',
   path: '/new-patients',
@@ -32,7 +32,7 @@ const steps = [
   },
   {
     icon: ClipboardCheck,
-    title: 'Bring the useful records',
+    title: 'Gather your records',
     text: 'Arrive about 10 minutes early with your ID, insurance card, medication list, and any recent imaging or reports.',
   },
   {
@@ -83,8 +83,7 @@ export default function NewPatientsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="New patients"
-        title="What happens at your first BioSpine visit"
+        title="Your first chiropractic visit in Lake City"
         description="Plan on 45–60 minutes to discuss your symptoms, have an exam, and review your care plan. Treatment may begin that day when appropriate."
         booking
         crumbs={[
@@ -95,8 +94,7 @@ export default function NewPatientsPage() {
 
       <Section tone="white">
         <SectionHeading
-          eyebrow="The appointment"
-          title="From booking to the first treatment decision"
+          title="What to expect at the office"
         />
 
         <ol
@@ -159,12 +157,13 @@ export default function NewPatientsPage() {
               before you book. Insurance benefits are determined by your plan,
               even when the office helps verify them.
             </p>
-            <div className="mt-6">
+            <div className="mt-6 flex flex-wrap gap-3">
+              <LinkButton href="/insurance-and-costs" variant="outline">Check fees and Medicare coverage</LinkButton>
               <LinkButton
                 href={`tel:${siteConfig.phoneE164}`}
                 variant="primary"
               >
-                Call to verify your coverage
+                Call about your plan
               </LinkButton>
             </div>
           </div>
@@ -185,7 +184,6 @@ export default function NewPatientsPage() {
 
       <Section tone="ink">
         <div className="mx-auto max-w-2xl text-center">
-          <SectionLabel className="!text-brand-green-light">First appointment</SectionLabel>
           <h2 className="mt-5 !text-white">Book your first visit</h2>
           <p className="mt-4 text-lg text-slate-300">
             View new patient appointment times on Zocdoc, or call for help scheduling.

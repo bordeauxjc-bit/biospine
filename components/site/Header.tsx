@@ -25,6 +25,11 @@ export function Header() {
   useEffect(() => {
     if (!isOpen) return;
     document.body.style.overflow = 'hidden';
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const closeOnDesktop = () => {
+      if (desktop.matches) setIsOpen(false);
+    };
+    desktop.addEventListener('change', closeOnDesktop);
 
     const focusable = mobileMenuRef.current?.querySelectorAll<HTMLElement>(
       'a[href], button:not([disabled])',
@@ -52,6 +57,7 @@ export function Header() {
 
     document.addEventListener('keydown', handleKeyDown);
     return () => {
+      desktop.removeEventListener('change', closeOnDesktop);
       document.body.style.overflow = '';
       document.removeEventListener('keydown', handleKeyDown);
     };
@@ -61,33 +67,33 @@ export function Header() {
     <header
       className={`sticky top-0 z-50 w-full border-b transition-colors duration-200 ${
         isScrolled
-          ? 'border-brand-ink/10 bg-brand-cream/95 lg:backdrop-blur-md'
-          : 'border-transparent bg-brand-cream'
+          ? 'border-brand-ink/15 bg-white shadow-sm'
+          : 'border-brand-ink/10 bg-white'
       }`}
     >
-      <div className="container flex h-[4.5rem] sm:h-20 items-center justify-between gap-2 sm:gap-6">
+      <div className="container flex h-[4.5rem] sm:h-20 items-center justify-between gap-2 sm:gap-6 lg:gap-4 xl:gap-6">
         <Link
           href="/"
-          className="flex items-center focus-visible:rounded"
+          className="flex shrink-0 items-center focus-visible:rounded"
         >
           <Logo />
+          <span className="sr-only"> home</span>
         </Link>
 
         <nav
-          className="hidden lg:flex items-center gap-7"
+          className="hidden lg:flex items-center gap-4 xl:gap-7"
           aria-label="Primary navigation"
         >
           {siteConfig.nav.map((item) => {
-            const isActive =
-              item.href === '/'
-                ? pathname === '/'
-                : pathname.startsWith(item.href);
+            const isActive = pathname === item.href ||
+              (item.href === '/services' && pathname.startsWith('/services/') &&
+                pathname !== '/services/dot-physicals');
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={isActive ? 'page' : undefined}
-                className={`relative py-1 text-[0.9375rem] transition-colors ${
+                aria-current={pathname === item.href ? 'page' : undefined}
+                className={`relative whitespace-nowrap py-2 text-[0.9375rem] transition-colors ${
                   isActive
                     ? 'text-brand-ink font-medium'
                     : 'text-slate-600 hover:text-brand-ink'
@@ -105,11 +111,11 @@ export function Header() {
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1 sm:gap-2.5">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
           <BookingButton
             placement="header"
             className="!min-h-11 !px-3 !py-2 sm:!px-5"
-            aria-label="Book an appointment on Zocdoc (opens in a new tab)"
+            aria-label="Book on Zocdoc (opens in a new tab)"
           >
             <CalendarDays className="hidden h-4 w-4 sm:block" aria-hidden />
             <span className="sm:hidden">Book</span>
@@ -149,13 +155,15 @@ export function Header() {
           className="container py-6 flex flex-col"
           aria-label="Mobile navigation"
         >
-          {siteConfig.nav.map((item) => (
+          {[...siteConfig.nav, { href: '/conditions', label: 'Conditions' },
+            { href: '/insurance-and-costs', label: 'Insurance & fees' },
+            { href: '/blog', label: 'Patient guides' }].map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => setIsOpen(false)}
               tabIndex={isOpen ? undefined : -1}
-              className="border-b border-brand-ink/12 py-4 font-display text-2xl text-brand-ink hover:text-brand-green-dark transition-colors"
+              className="border-b border-brand-ink/12 py-3 font-display text-xl text-brand-ink hover:text-brand-green-dark transition-colors"
             >
               {item.label}
             </Link>

@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
@@ -21,7 +22,7 @@ export type Post = PostFrontmatter & {
 
 const CONTENT_DIR = path.join(process.cwd(), 'content', 'blog');
 
-function readPostFile(slug: string): Post | null {
+const readPostFile = cache((slug: string): Post | null => {
   const mdxPath = path.join(CONTENT_DIR, `${slug}.mdx`);
   const mdPath = path.join(CONTENT_DIR, `${slug}.md`);
   const filePath = fs.existsSync(mdxPath)
@@ -45,7 +46,7 @@ function readPostFile(slug: string): Post | null {
     readingTime,
     ...(data as PostFrontmatter),
   };
-}
+});
 
 export function getAllPosts(): Post[] {
   if (!fs.existsSync(CONTENT_DIR)) return [];

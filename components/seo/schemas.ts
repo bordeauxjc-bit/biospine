@@ -37,9 +37,24 @@ export function localBusinessSchema() {
     url: siteConfig.url,
     telephone: siteConfig.phoneE164,
     email: siteConfig.email,
-    image: `${siteConfig.url}/opengraph-image`,
+    image: ['front-door', 'waiting-room', 'treatment-floor'].map(
+      (photo) => `${siteConfig.url}/images/office/${photo}.jpg`,
+    ),
     logo: `${siteConfig.url}/logo.svg`,
-    medicalSpecialty: 'Chiropractic',
+    foundingDate: String(siteConfig.doctor.bioSpineOpeningYear),
+    founder: {
+      '@type': 'Person',
+      '@id': `${siteConfig.url}/about#doctor`,
+      name: siteConfig.doctor.name,
+      url: `${siteConfig.url}/about`,
+      jobTitle: siteConfig.doctor.title,
+      sameAs: siteConfig.reviews.zocdoc,
+    },
+    potentialAction: {
+      '@type': 'ScheduleAction',
+      name: 'Book an appointment with Dr. Jordan',
+      target: siteConfig.appointmentUrl,
+    },
     address: {
       '@type': 'PostalAddress',
       streetAddress: siteConfig.address.street,
@@ -56,16 +71,25 @@ export function localBusinessSchema() {
     openingHoursSpecification: openingHoursSpec,
     sameAs: [
       ...Object.values(siteConfig.social),
-      ...Object.values(siteConfig.reviews),
+      siteConfig.reviews.google,
     ],
     areaServed: [...siteConfig.areaServed],
     hasMap: siteConfig.reviews.google,
-    availableService: siteConfig.services.map((s) => ({
-      '@type': 'Service',
-      name: s.name,
-      description: s.summary,
-      url: `${siteConfig.url}${s.href}`,
-    })),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Services at the Lake City office',
+      itemListElement: siteConfig.services.map((service) => ({
+        '@type': 'Offer',
+        url: `${siteConfig.url}${service.href}`,
+        itemOffered: {
+          '@type': 'Service',
+          '@id': `${siteConfig.url}${service.href}#service`,
+          name: service.name,
+          url: `${siteConfig.url}${service.href}`,
+          provider: { '@id': `${siteConfig.url}/#business` },
+        },
+      })),
+    },
     // Accessibility features (https://schema.org/Accommodation#amenityFeature)
     amenityFeature: [
       siteConfig.accessibility.wheelchairEntrance && {
@@ -93,6 +117,9 @@ export function doctorSchema() {
     '@type': 'Person',
     '@id': `${siteConfig.url}/about#doctor`,
     name: siteConfig.doctor.fullName,
+    alternateName: siteConfig.doctor.name,
+    sameAs: siteConfig.reviews.zocdoc,
+    image: `${siteConfig.url}/images/dr-jordan.jpg`,
     honorificSuffix: siteConfig.doctor.credential,
     jobTitle: siteConfig.doctor.title,
     url: `${siteConfig.url}/about`,
@@ -159,10 +186,12 @@ export function serviceSchema(opts: {
     provider: {
       '@id': `${siteConfig.url}/#business`,
     },
-    areaServed: siteConfig.areaServed.map((name) => ({
-      '@type': 'AdministrativeArea',
-      name,
-    })),
+    areaServed: [...siteConfig.areaServed],
+    availableChannel: {
+      '@type': 'ServiceChannel',
+      serviceLocation: { '@id': `${siteConfig.url}/#business` },
+      serviceUrl: opts.url,
+    },
   };
 }
 
@@ -189,8 +218,12 @@ export function locationPageSchema() {
     '@type': 'WebPage',
     '@id': `${url}#webpage`,
     url,
-    name: `BioSpine Lake City Office | ${siteConfig.name}`,
+    name: 'Lake City office hours and directions',
     description: `Visit ${siteConfig.name} at ${siteConfig.address.full} for chiropractic care and DOT physicals.`,
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      contentUrl: `${siteConfig.url}/images/office/front-door.jpg`,
+    },
     isPartOf: {
       '@id': `${siteConfig.url}/#website`,
     },
@@ -261,11 +294,13 @@ export function articleSchema(opts: {
         }
       : {
           '@type': 'Person',
+          '@id': `${siteConfig.url}/about#doctor`,
           name: opts.author ?? siteConfig.doctor.fullName,
           url: `${siteConfig.url}/about`,
         },
     publisher: {
       '@type': 'Organization',
+      '@id': `${siteConfig.url}/#business`,
       name: siteConfig.name,
       logo: {
         '@type': 'ImageObject',
@@ -292,36 +327,24 @@ export function medicalTherapySchema(opts: {
   indications: string[];
   contraindication?: string;
 }) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'MedicalTherapy',
-    name: opts.name,
-    ...(opts.alternateName ? { alternateName: opts.alternateName } : {}),
-    description: opts.description,
-    url: opts.url,
-    medicineSystem: 'https://schema.org/Chiropractic',
-    relevantSpecialty: 'https://schema.org/Chiropractic',
-    ...(opts.contraindication
-      ? { contraindication: opts.contraindication }
-      : {}),
-    indication: opts.indications.map((name) => ({
-      '@type': 'MedicalIndication',
-      name,
-    })),
-    performerOfProcedure: {
-      '@type': 'MedicalClinic',
-      name: siteConfig.legalName,
-      telephone: siteConfig.phoneE164,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: siteConfig.address.street,
-        addressLocality: siteConfig.address.city,
-        addressRegion: siteConfig.address.state,
-        postalCode: siteConfig.address.zip,
-        addressCountry: siteConfig.address.country,
-      },
+  return [
+    serviceSchema({ ...opts, serviceType: opts.name }),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'MedicalTherapy',
+      '@id': `${opts.url}#therapy`,
+      name: opts.name,
+      alternateName: opts.alternateName,
+      description: opts.description,
+      url: opts.url,
+      medicineSystem: 'https://schema.org/Chiropractic',
+      contraindication: opts.contraindication,
+      indication: opts.indications.map((name) => ({
+        '@type': 'MedicalIndication',
+        name,
+      })),
     },
-  };
+  ];
 }
 
 /**
@@ -348,9 +371,10 @@ export function medicalConditionSchema(opts: {
     })),
     possibleTreatment: {
       '@type': 'MedicalTherapy',
+      '@id': `${opts.treatmentUrl}#therapy`,
       name: opts.possibleTreatment,
       url: opts.treatmentUrl,
     },
-    relevantSpecialty: 'https://schema.org/Chiropractic',
+    medicineSystem: 'https://schema.org/Chiropractic',
   };
 }

@@ -26,7 +26,7 @@ import { siteConfig } from '@/lib/site-config';
 const pagePath = '/services/dot-physicals';
 const pageUrl = `${siteConfig.url}${pagePath}`;
 const description =
-  'Need a DOT physical near Lake City, SC? Schedule with Dr. Chucky Jordan, an FMCSA-listed certified Medical Examiner serving Pee Dee drivers.';
+  'Book a CDL medical exam with Dr. Chucky Jordan at 214 John St, Lake City, SC. Get FMCSA forms and check what to bring for a DOT physical or renewal.';
 
 const officialLinks = {
   registry:
@@ -107,7 +107,7 @@ const driverGuides = [
   },
   {
     href: '/blog/dot-physical-near-lake-city-sc',
-    title: 'DOT physical near Lake City',
+    title: 'How to verify a DOT medical examiner',
     description: 'How to verify the examiner, prepare for the visit, and request an appointment.',
   },
   {
@@ -161,7 +161,7 @@ const faqs = [
 ];
 
 export const metadata: Metadata = buildMetadata({
-  title: 'DOT Physical Near Lake City, SC',
+  title: 'DOT Physicals & CDL Medical Exams in Lake City, SC',
   description,
   path: pagePath,
 });
@@ -170,37 +170,40 @@ export default function DotPhysicalsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Commercial driver exams"
         title="DOT physicals in Lake City, SC"
-        description="Complete your FMCSA physical qualification exam at BioSpine’s John Street office with Dr. Chucky Jordan, a certified Medical Examiner listed on the National Registry."
+        description="For a first CDL medical exam or a renewal, choose “Department of Transportation (DOT) Physical Exam” on Dr. Jordan’s Zocdoc schedule."
         booking
         crumbs={[
           { label: 'Home', href: '/' },
           { label: 'Services', href: '/services' },
           { label: 'DOT Physicals', href: pagePath },
         ]}
-      />
+      >
+        <nav aria-label="DOT exam resources" className="mt-3 flex flex-wrap gap-x-6 text-base font-medium text-brand-green-dark">
+          <a href="#dot-paperwork" className="inline-flex min-h-11 items-center underline underline-offset-4">Open DOT forms</a>
+          <a href="#what-to-bring" className="inline-flex min-h-11 items-center underline underline-offset-4">What to bring</a>
+          <Link href="/blog/south-carolina-dot-medical-card-renewal" className="inline-flex min-h-11 items-center underline underline-offset-4">SC medical card renewal</Link>
+        </nav>
+      </PageHeader>
 
       <Section tone="white">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="prose-biospine lg:col-span-7">
-            <h2 className="!mt-0">A local, federally listed examiner</h2>
+            <h2 className="!mt-0">Before you drive to John Street</h2>
             <p>
-              DOT physicals evaluate whether a commercial driver meets federal
-              physical qualification standards for safely operating a commercial
-              motor vehicle. The examination must be completed by a Medical
-              Examiner listed on the FMCSA National Registry.
+              Dr. Jordan performs DOT physicals at BioSpine in Lake City. If your
+              medical card is about to expire, call <a href={`tel:${siteConfig.phoneE164}`}>{siteConfig.phone}</a>{' '}
+              to discuss your deadline, the exam fee and any records you need.
             </p>
             <p>
-              Dr. Jordan is listed at BioSpine&rsquo;s current Lake City address as a
-              certified Doctor of Chiropractic Medical Examiner. Appointments are
-              available for drivers from Lake City, Florence County, Williamsburg
-              County, and communities across the Pee Dee region.
+              The exam includes a urine check. An employer’s{' '}
+              <Link href="/blog/dot-physical-urine-test-vs-drug-test">DOT drug test is a separate requirement</Link>.
+              Ask your employer where to go if you need both.
             </p>
             <p>
-              Book your exam at {siteConfig.address.full}. You can verify
-              Dr. Jordan&rsquo;s certification in the federal registry and use
-              the paperwork links below to prepare for your visit.
+              Coming from Florence or Kingstree? Check{' '}
+              <Link href="/areas-we-serve">directions to the Lake City office</Link>{' '}
+              and call ahead about parking if you plan to bring a truck.
             </p>
             <a
               href={officialLinks.exam}
@@ -218,7 +221,7 @@ export default function DotPhysicalsPage() {
             <p className="mt-5 text-xs font-semibold uppercase tracking-[0.16em] text-brand-leaf">
               FMCSA National Registry
             </p>
-            <h2 className="mt-3 !text-2xl !text-white">Certification verified</h2>
+            <h2 className="mt-3 !text-2xl !text-white">Find Dr. Jordan on the registry</h2>
             <dl className="mt-6 space-y-4 border-t border-white/15 pt-5 text-sm">
               <div>
                 <dt className="text-slate-400">Medical Examiner</dt>
@@ -250,8 +253,7 @@ export default function DotPhysicalsPage() {
 
       <Section id="dot-paperwork" tone="cream">
         <SectionHeading
-          eyebrow="Official DOT paperwork"
-          title="Open the forms before your appointment"
+          title="DOT physical forms for drivers"
           description="These links go to FMCSA’s current form pages. Each page provides the official PDF and explains who completes it."
         />
 
@@ -323,10 +325,9 @@ export default function DotPhysicalsPage() {
         </div>
       </Section>
 
-      <Section tone="white">
+      <Section tone="white" id="what-to-bring">
         <SectionHeading
-          eyebrow="Before your appointment"
-          title="Bring the information the examiner needs"
+          title="What to bring to your DOT physical"
           description="Complete records can reduce delays when a health condition, medication, or exemption requires documentation."
         />
         <ul role="list" className="grid gap-x-12 gap-y-4 md:grid-cols-2">
@@ -404,7 +405,7 @@ export default function DotPhysicalsPage() {
           <div className="lg:col-span-5">
             <SectionHeading
               eyebrow="South Carolina CDL records"
-              title="Electronic reporting still needs a driver check"
+              title="Check your South Carolina CDL record"
             />
           </div>
           <div className="prose-biospine lg:col-span-7">

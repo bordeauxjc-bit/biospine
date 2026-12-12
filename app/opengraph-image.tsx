@@ -22,8 +22,8 @@ export default function OGImage() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '64px 76px',
-          background: '#F7F4EE',
-          color: '#101614',
+          background: '#F2F6FA',
+          color: '#112C45',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
@@ -42,7 +42,7 @@ export default function OGImage() {
               <span style={{ color: '#1F6528' }}>Bio</span>
               <span style={{ color: '#2B8535' }}>Spine</span>
             </div>
-            <div style={{ marginTop: '4px', color: '#5F5B52', fontSize: '12px', fontWeight: 700, letterSpacing: '3px' }}>
+            <div style={{ marginTop: '4px', color: '#405469', fontSize: '12px', fontWeight: 700, letterSpacing: '3px' }}>
               HEALTH &amp; WELLNESS
             </div>
           </div>
@@ -50,14 +50,14 @@ export default function OGImage() {
 
         <div style={{ display: 'flex', flexDirection: 'column', maxWidth: '970px' }}>
           <div style={{ fontFamily: 'Georgia', fontSize: '76px', lineHeight: 1.04, letterSpacing: '-2px' }}>
-            Chiropractic care that starts with listening.
+            Chiropractic care and DOT physicals in Lake City, SC
           </div>
-          <div style={{ display: 'flex', marginTop: '28px', color: '#4A4740', fontSize: '27px' }}>
-            {siteConfig.doctor.name}, {siteConfig.doctor.credential} · Lake City, South Carolina
+          <div style={{ display: 'flex', marginTop: '28px', color: '#24394C', fontSize: '27px' }}>
+            {siteConfig.doctor.name}, {siteConfig.doctor.credential}
           </div>
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '2px solid #D8D2C7', paddingTop: '20px', color: '#5F5B52', fontSize: '20px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '2px solid #B7C9D8', paddingTop: '20px', color: '#405469', fontSize: '20px' }}>
           <span>{siteConfig.phone}</span>
           <span>{siteConfig.address.full}</span>
         </div>

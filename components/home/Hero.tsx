@@ -1,166 +1,54 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { CalendarDays, Phone } from 'lucide-react';
-import { LinkButton } from '@/components/ui/Button';
+import { ArrowUpRight, MapPin, Phone, Star } from 'lucide-react';
 import { BookingButton } from '@/components/BookingButton';
+import { LinkButton } from '@/components/ui/Button';
+import { reviewSources } from '@/lib/reviews';
 import { siteConfig } from '@/lib/site-config';
 
-const treated = [
-  { label: 'Back and neck pain', href: '/services/back-neck-pain' },
-  { label: 'Headaches', href: '/services/headache-migraine-care' },
-  { label: 'Car accident injuries', href: '/services/auto-accident-injury' },
-  { label: 'Sports injuries', href: '/services/sports-injury-care' },
-  { label: 'Stubborn tendon pain', href: '/services/shockwave-therapy' },
-  { label: 'DOT physicals', href: '/services/dot-physicals' },
-];
-
-/** Keeps "Dr. Chucky S. Jordan" from breaking across lines. */
-const doctorName = siteConfig.doctor.name.replace(/ /g, ' ');
-
-function clock(time: string) {
-  const [hours, minutes] = time.split(':').map(Number);
-  const h12 = hours % 12 || 12;
-  return minutes ? `${h12}:${String(minutes).padStart(2, '0')}` : `${h12}`;
-}
-
-/**
- * "Weekdays, 9 to 5" when every weekday shares one schedule and the weekend
- * is closed. Read from siteConfig so the dateline cannot drift from the hours
- * listed everywhere else; any other pattern falls back to the phone number.
- */
-function datelineHours() {
-  const weekend = new Set(['Saturday', 'Sunday']);
-  const weekdays = siteConfig.hours.filter((h) => !weekend.has(h.day));
-  const [first] = weekdays;
-  const uniform =
-    first?.open &&
-    first.close &&
-    weekdays.every((h) => h.open === first.open && h.close === first.close);
-  const weekendClosed = siteConfig.hours
-    .filter((h) => weekend.has(h.day))
-    .every((h) => !h.open);
-  return uniform && weekendClosed && first.open && first.close
-    ? `Weekdays, ${clock(first.open)} to ${clock(first.close)}`
-    : siteConfig.phone;
-}
-
-/**
- * Home hero, set like the front page of a small-town paper: a dateline between
- * rules, one large headline, then three ruled columns.
- *
- * The H1 opens with a kicker carrying the local search phrase, so Google still
- * reads "Chiropractic care in Lake City, SC" in the heading, while the display
- * lines are free to say something a patient would remember. The second line is
- * the practice's own domain line. The sr-only full stop keeps screen readers
- * from running the kicker into the headline.
- *
- * The photo is not marked priority: the headline is the largest element above
- * the fold at every width, so it is the LCP, and on phones the photo sits well
- * below the first screen.
- */
 export function Hero() {
+  const { google } = reviewSources;
   return (
-    <section className="relative bg-brand-cream" aria-labelledby="hero-heading">
-      <div className="absolute inset-0 bg-paper pointer-events-none" aria-hidden />
-
-      <div className="container relative pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pb-20">
-        <div className="border-t-[3px] border-brand-ink" />
-        <div className="mt-[3px] flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-y border-brand-ink py-2 text-[0.6875rem] font-semibold uppercase tracking-label text-brand-ink/75">
-          <span>{siteConfig.address.street.replace(/\bSt\b/, 'Street')}</span>
-          <span className="hidden md:inline">
-            {siteConfig.doctor.name}, {siteConfig.doctor.credential}
-          </span>
-          <span>{datelineHours()}</span>
-        </div>
-
-        <h1
-          id="hero-heading"
-          className="mt-7 text-balance text-[2.5rem] leading-[1.04] tracking-[-0.035em] sm:mt-9 sm:text-6xl sm:leading-[0.96] lg:text-[4.25rem] xl:text-[5.25rem]"
-        >
-          <span className="mb-5 block font-sans text-[0.75rem] font-semibold uppercase not-italic leading-none tracking-label text-brand-green-dark sm:text-[0.8125rem]">
-            Chiropractic care in Lake City, SC
-          </span>
-          <span className="sr-only">. </span>
-          <span className="block">You’ve put&nbsp;up&nbsp;with it long&nbsp;enough.</span>{' '}
-          <span className="block italic text-brand-green-dark">Move differently.</span>
-        </h1>
-
-        <p className="mt-5 max-w-3xl text-pretty font-display text-xl italic leading-snug text-slate-700 sm:text-2xl">
-          Adjustments, focused shockwave, Class&nbsp;IV laser and DOT physicals,
-          with {doctorName} at the John Street office.
-        </p>
-
-        <div className="mt-8 grid border-t border-brand-ink lg:grid-cols-12">
-          <div className="pt-6 lg:col-span-4 lg:pr-8">
-            <p className="text-[1.0625rem] leading-relaxed text-slate-700 first-letter:float-left first-letter:mr-1.5 first-letter:mt-1 first-letter:font-display first-letter:text-[3.4rem] first-letter:leading-[0.8] first-letter:text-brand-green-dark">
-              Get an exam and a clear care plan with {doctorName}. New and
-              returning patients can see open times and choose a visit reason
-              on Zocdoc, or call with insurance questions.
-            </p>
-            <div className="mt-6 flex flex-col gap-3">
-              <BookingButton placement="hero" variant="primary" size="lg" className="w-full sm:w-auto">
-                <CalendarDays className="h-[1.05rem] w-[1.05rem]" aria-hidden />
-                Book on Zocdoc
-              </BookingButton>
-              <LinkButton
-                href={`tel:${siteConfig.phoneE164}`}
-                variant="outline"
-                size="lg"
-                className="w-full sm:w-auto"
-                aria-label={`Call ${siteConfig.phone}`}
-              >
-                <Phone className="h-[1.05rem] w-[1.05rem]" aria-hidden />
-                Call {siteConfig.phone}
-              </LinkButton>
-            </div>
+    <section className="bg-white" aria-labelledby="hero-heading">
+      <div className="container grid items-center gap-7 pb-8 pt-9 sm:gap-10 md:grid-cols-[1.14fr_1fr] md:py-12 lg:gap-16">
+        <div>
+          <Link href="/locations/lake-city" className="inline-flex items-center gap-2 font-medium text-brand-green-dark hover:underline">
+            <MapPin className="h-[1.125rem] w-[1.125rem] shrink-0" aria-hidden />
+            214 John Street, Lake City, SC
+          </Link>
+          <h1 id="hero-heading" className="mt-5 text-[clamp(2.38rem,10.5vw,3.5rem)] font-medium leading-[1.03] tracking-[-0.033em] md:text-[clamp(2.6rem,5.55vw,4.4rem)]">
+            Chiropractic care{' '}<span className="block">in Lake City, SC</span>
+          </h1>
+          <p className="mt-4 max-w-[29rem] text-lg leading-relaxed text-slate-700 lg:text-xl">
+            Dr. Chucky Jordan sees patients for back and neck pain, headaches and injuries.
+            He also performs <Link href="/services/dot-physicals" className="font-medium text-brand-green-dark underline underline-offset-4">DOT physicals</Link> for commercial drivers.
+          </p>
+          <div className="mt-6 flex flex-col gap-3 min-[465px]:flex-row min-[465px]:flex-wrap lg:mt-8">
+            <BookingButton placement="hero" size="lg" className="!px-5">
+              Book on Zocdoc <ArrowUpRight className="h-5 w-5" aria-hidden />
+            </BookingButton>
+            <LinkButton href={`tel:${siteConfig.phoneE164}`} size="lg" variant="outline" className="!px-5">
+              <Phone className="h-4 w-4" aria-hidden /> Call {siteConfig.phone}
+            </LinkButton>
           </div>
-
-          <figure className="mt-8 pt-6 lg:col-span-5 lg:mt-0 lg:border-l lg:border-brand-ink/20 lg:px-8">
-            <div className="relative aspect-[4/3] overflow-hidden bg-brand-sand">
-              <Image
-                src="/images/office/chiropractic-adjustment-at-biospine.webp"
-                alt={`${siteConfig.doctor.name} performing a chiropractic adjustment for a patient at BioSpine in Lake City, SC`}
-                fill
-                sizes="(max-width: 1024px) 100vw, 38vw"
-                className="object-cover"
-                style={{ objectPosition: '50% 26%' }}
-              />
-            </div>
-            <figcaption className="mt-2.5 text-[0.8125rem] italic leading-snug text-slate-500">
-              Dr. Jordan adjusting a patient at the John Street office.
-            </figcaption>
-          </figure>
-
-          <nav
-            className="mt-8 pt-6 lg:col-span-3 lg:mt-0 lg:border-l lg:border-brand-ink/20 lg:pl-8"
-            aria-labelledby="treated-here"
-          >
-            <p
-              id="treated-here"
-              className="text-[0.6875rem] font-semibold uppercase tracking-label text-brand-ink/75"
-            >
-              Treated here
-            </p>
-            <ul role="list" className="mt-3">
-              {treated.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="group flex items-baseline justify-between gap-3 border-b border-brand-ink/15 py-2.5 font-display text-lg text-brand-ink transition-colors hover:text-brand-green-dark"
-                  >
-                    {item.label}
-                    <span
-                      aria-hidden
-                      className="text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-green"
-                    >
-                      &rarr;
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <Link href="/reviews" className="mt-4 inline-flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1 text-[0.95rem] text-slate-700 hover:underline lg:mt-6">
+            <span className="inline-flex gap-0.5" aria-hidden>
+              {Array.from({length: 5}, (_, i) => <Star key={i} className="h-4 w-4 fill-brand-gold text-brand-gold" />)}
+            </span>
+            {google.rating} from {google.count} Google reviews
+          </Link>
         </div>
+        <figure className="relative aspect-[1.04] overflow-hidden rounded-lg bg-brand-sand md:aspect-[4/5] lg:aspect-[1.04]">
+          <Image
+            src="/images/office/chiropractic-adjustment-at-biospine.webp"
+            alt="Dr. Chucky Jordan adjusting a patient at BioSpine in Lake City"
+            fill
+            loading="eager"
+            fetchPriority="high"
+            sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1240px) 44vw, 532px"
+            className="object-cover object-[center_28%]"
+          />
+        </figure>
       </div>
     </section>
   );

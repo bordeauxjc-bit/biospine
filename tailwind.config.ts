@@ -1,11 +1,6 @@
 import type { Config } from 'tailwindcss';
 
-/**
- * Design tokens for BioSpine Health and Wellness.
- *
- * Colors support the BioSpine living-spine mark: clinical greens on warm
- * paper neutrals, darkened where text and controls need WCAG AA contrast.
- */
+// Navy and clinical blue reflect the Lake City team's scrubs. The mark keeps its own colors.
 const config: Config = {
   content: [
     './app/**/*.{ts,tsx,mdx}',
@@ -27,43 +22,31 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          // Leaf green, pulled from the logo mark and darkened for contrast.
-          green: '#2B8535',
-          'green-dark': '#1F6528',
-          'green-light': '#6BBF6E',
-          'green-pale': '#E9F1E7',
-          // The untouched logo green. Use on dark grounds only.
-          leaf: '#34A738',
-          // Steel blue from the "BioSpine" wordmark.
-          steel: '#4A6E8C',
-          'steel-dark': '#3D5F7C',
-          'steel-light': '#93B2CB',
-          // Warm near-black with a green cast, not pure #000.
-          ink: '#101614',
-          'ink-soft': '#1A2320',
-          slate: '#2C3A35',
-          // Warm paper neutrals.
-          cream: '#F7F4EE',
-          sand: '#EDE7DB',
-          gold: '#B98A32',
+          // Legacy token names are shared by all existing service and article pages.
+          green: '#164875',
+          'green-dark': '#123B64',
+          'green-light': '#B2D8FA',
+          'green-pale': '#EBF4FA',
+          leaf: '#A7D5F5',
+          ink: '#112C45',
+          'ink-soft': '#1A3956',
+          slate: '#243B51',
+          cream: '#F4F8FB',
+          sand: '#E9F1F7',
+          gold: '#9E6215',
         },
-        /**
-         * Tailwind's stock `slate` is a cold blue-gray. Replacing it with a
-         * warm stone ramp makes every existing `text-slate-*` across the site
-         * read like ink on paper instead of default UI gray.
-         */
         slate: {
-          50: '#F8F7F4',
-          100: '#F0EEE9',
-          200: '#E2DFD8',
-          300: '#CBC7BD',
-          400: '#A19C90',
-          500: '#7B766B',
-          600: '#5F5B52',
-          700: '#4A4740',
-          800: '#33312C',
-          900: '#22201C',
-          950: '#141310',
+          50: '#F8FAFC',
+          100: '#EEF3F7',
+          200: '#DAE4ED',
+          300: '#C6D3DF',
+          400: '#A7B9CA',
+          500: '#556B7E',
+          600: '#455767',
+          700: '#304355',
+          800: '#243443',
+          900: '#1C2934',
+          950: '#101B27',
         },
       },
       boxShadow: {

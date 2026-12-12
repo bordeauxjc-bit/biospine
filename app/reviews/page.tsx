@@ -13,7 +13,7 @@ import {
 import { siteConfig } from '@/lib/site-config';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'BioSpine Reviews',
+  title: 'Patient Reviews for Dr. Jordan in Lake City, SC',
   description:
     'Read all 12 public Google ratings and verified Zocdoc patient feedback for BioSpine Health and Wellness in Lake City, SC.',
   path: '/reviews',
@@ -24,8 +24,8 @@ export default function ReviewsPage() {
     <>
       <PageHeader
         eyebrow="Public feedback"
-        title="What people have said about BioSpine"
-        description="The page includes all 12 ratings from BioSpine’s Google listing and separate excerpts that Zocdoc identifies as verified patient reviews."
+        title="Reviews of BioSpine in Lake City, SC"
+        description="Read public Google feedback about the Lake City office and verified patient reviews from Dr. Jordan’s Zocdoc profile."
         booking
         crumbs={[
           { label: 'Home', href: '/' },

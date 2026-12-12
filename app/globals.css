@@ -5,6 +5,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -54,7 +55,7 @@
     }
   }
 
-  *:focus-visible {
+  :where(a, button, summary, input, select, textarea):focus-visible {
     @apply outline-none ring-2 ring-brand-green ring-offset-2 ring-offset-white;
   }
 }
@@ -71,11 +72,6 @@
 
   .label-light {
     @apply text-xs font-semibold uppercase tracking-label text-brand-leaf;
-  }
-
-  /* Barely-there paper grain. Replaces the dotted "speckle" pattern. */
-  .bg-paper {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
   }
 
   /* Hanging serif quote glyph for pull quotes. */

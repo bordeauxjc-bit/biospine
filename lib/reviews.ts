@@ -20,7 +20,7 @@ export const reviewSources = {
     name: 'Google',
     rating: '5.0',
     count: 12,
-    url: 'https://www.google.com/maps?cid=3657180964230355155',
+    url: siteConfig.reviews.google,
     verification:
       'Public Google reviews. Google does not verify that a reviewer received treatment.',
   },

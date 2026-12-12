@@ -1,15 +1,10 @@
 import type { Metadata } from 'next';
 import { Hero } from '@/components/home/Hero';
 import { TrustBar } from '@/components/home/TrustBar';
-import { Mission } from '@/components/home/Mission';
 import { ServicesGrid } from '@/components/home/ServicesGrid';
-import { ConditionsList } from '@/components/home/ConditionsList';
 import { AboutPreview } from '@/components/home/AboutPreview';
-import { OfficeGallery } from '@/components/home/OfficeGallery';
-import { Reviews } from '@/components/home/Reviews';
 import { LocationSection } from '@/components/home/LocationSection';
 import { BlogPreview } from '@/components/home/BlogPreview';
-import { CTABanner } from '@/components/home/CTABanner';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { faqSchema } from '@/components/seo/schemas';
 import { Section } from '@/components/ui/Section';
@@ -17,7 +12,6 @@ import { LinkButton } from '@/components/ui/Button';
 import { FaqList } from '@/components/ui/FaqList';
 import { buildMetadata } from '@/lib/seo';
 import { siteConfig } from '@/lib/site-config';
-import { SectionLabel } from '@/components/ui/SectionLabel';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Chiropractor & DOT Physicals in Lake City, SC',
@@ -60,27 +54,22 @@ export default function HomePage() {
     <>
       <Hero />
       <TrustBar />
-      <Mission />
       <ServicesGrid />
-      <ConditionsList />
       <AboutPreview />
-      <OfficeGallery />
-      <Reviews />
 
       <Section tone="white">
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-14">
           <div className="lg:col-span-4">
-            <SectionLabel className="mb-5">Common questions</SectionLabel>
             <h2 className="text-balance">
-              Things people ask before booking
+              First visits and insurance
             </h2>
             <p className="mt-5 text-slate-600 leading-relaxed">
-              Get help with scheduling, insurance, records, and preparing for
-              your first appointment.
+              Bring your ID, insurance card and a list of medications. Allow
+              45–60 minutes for your first chiropractic visit.
             </p>
             <div className="mt-8">
-              <LinkButton href="/contact" variant="outline">
-                Ask us a question
+              <LinkButton href="/insurance-and-costs" variant="outline">
+                Check coverage and costs
               </LinkButton>
             </div>
           </div>
@@ -91,9 +80,8 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <LocationSection />
       <BlogPreview />
-      <CTABanner />
+      <LocationSection />
 
       <JsonLd id="ld-home-faq" data={faqSchema(faqs)} />
     </>

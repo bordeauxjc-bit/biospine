@@ -31,7 +31,7 @@ export function Section({
   return (
     <Tag
       id={id}
-      className={`py-16 sm:py-20 lg:py-28 ${tones[tone]} ${className}`}
+      className={`py-11 sm:py-14 lg:py-[4.5rem] ${tones[tone]} ${className}`}
     >
       <div className={`container ${containerClassName}`}>{children}</div>
     </Tag>
@@ -61,7 +61,7 @@ export function SectionHeading({
 
   return (
     <div
-      className={`${center ? 'text-center mx-auto' : ''} max-w-2xl mb-12 sm:mb-16 ${className}`}
+      className={`${center ? 'text-center mx-auto' : ''} max-w-2xl mb-8 sm:mb-10 ${className}`}
     >
       {eyebrow && (
         <SectionLabel

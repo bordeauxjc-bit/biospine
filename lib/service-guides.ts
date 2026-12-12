@@ -186,7 +186,7 @@ export const serviceGuides: ServiceGuide[] = [
     seoTitle: 'Neck Pain & Headache Chiropractor in Lake City, SC',
     metaDescription:
       'Looking for a chiropractor for neck pain and headaches? BioSpine evaluates appropriate neck-related headache patterns in Lake City, SC.',
-    headline: 'A chiropractor for neck pain and headaches in Lake City, SC',
+    headline: 'Neck pain and headache care in Lake City, SC',
     introduction: [
       'People often search for a chiropractor when neck pain and headaches occur together. Some recurring headaches are influenced by the joints and muscles of the neck, sustained positions, or movement. Migraine is a neurological disorder and may require care from a primary-care clinician or specialist, even when neck symptoms occur at the same time.',
       'BioSpine examines the joints and muscles that may be contributing to your symptoms. Dr. Jordan explains whether chiropractic care may help and coordinates with medical care when needed.',
@@ -267,7 +267,7 @@ export const serviceGuides: ServiceGuide[] = [
     seoTitle: 'Sports Injury Chiropractor in Lake City, SC',
     metaDescription:
       'Evaluation and conservative chiropractic care for sports-related joint, muscle, and overuse injuries in Lake City and the Pee Dee region.',
-    headline: 'Find out what you can keep doing—and what needs time off',
+    headline: 'Sports injury care in Lake City, SC',
     introduction: [
       'Sports-related pain may follow one event or develop as training load, technique, equipment, or recovery changes. The first priority is identifying whether the problem is suitable for conservative care or needs imaging, formal rehabilitation, or specialist evaluation.',
       'BioSpine works with student athletes, recreational athletes, active adults, and people returning to exercise. Care is matched to the examination findings and the real demands of the activity you want to resume.',
@@ -343,7 +343,7 @@ export const serviceGuides: ServiceGuide[] = [
     seoTitle: 'Arthritis & Joint Pain Care in Lake City, SC',
     metaDescription:
       'Gentle chiropractic care for arthritis-related stiffness, selected with bone health, medications, and previous procedures in mind.',
-    headline: 'Arthritis cannot be adjusted away. Stiff joints can still be worked with.',
+    headline: 'Care for arthritis and joint stiffness in Lake City, SC',
     introduction: [
       'Arthritis is a group of conditions, not one uniform problem. Osteoarthritis, inflammatory arthritis, previous injuries, bone health, medications, and overall health can all affect which techniques are suitable.',
       'BioSpine does not claim to reverse arthritis. The purpose of conservative care is to support useful movement, reduce related muscle guarding for some patients, and help people stay as active as their condition safely allows.',

@@ -63,8 +63,8 @@ export function Logo({
   variant = 'dark',
 }: LogoProps) {
   const isLight = variant === 'light';
-  const bio = isLight ? 'text-white' : 'text-brand-green-dark';
-  const spine = isLight ? 'text-brand-green-light' : 'text-brand-green-dark';
+  const bio = isLight ? 'text-white' : 'text-[#1F6528]';
+  const spine = isLight ? 'text-[#8BD790]' : 'text-[#1F6528]';
   const tag = isLight ? 'text-slate-300' : 'text-slate-600';
 
   if (layout === 'stacked') {
@@ -88,7 +88,7 @@ export function Logo({
     <span className={`inline-flex items-center gap-2.5 sm:gap-3 ${className}`}>
       <LivingSpineMark className="h-11 w-11 shrink-0 sm:h-12 sm:w-12" variant={variant} />
       <span className="flex flex-col">
-        <span className="font-display text-[1.35rem] font-semibold leading-none tracking-tight sm:text-[1.55rem]">
+        <span className="font-display text-[1.5rem] font-semibold leading-none tracking-tight sm:text-[1.8rem]">
           <span className={bio}>Bio</span>
           <span className={spine}>Spine</span>
         </span>

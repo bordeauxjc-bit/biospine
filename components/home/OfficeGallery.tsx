@@ -3,18 +3,6 @@ import { Section, SectionHeading } from '@/components/ui/Section';
 import { LinkButton } from '@/components/ui/Button';
 import { siteConfig } from '@/lib/site-config';
 
-/**
- * Office gallery, shot at the current John Street location.
- *
- * All four photographs are portrait, so they get matching 3:4 frames and run
- * as an even four-up spread; cropping them to landscape would throw away
- * most of each room. They are ordered as a patient walks the space: door,
- * waiting room, front desk, treatment floor.
- *
- * Captions sit under each frame rather than appearing on hover, which keeps
- * them readable on touch devices where there is no hover state at all.
- */
-
 type Photo = {
   src: string;
   alt: string;
@@ -44,20 +32,18 @@ const photos: Photo[] = [
   },
 ];
 
-export function OfficeGallery() {
+export function OfficeGallery({ interiorOnly = false }: { interiorOnly?: boolean }) {
   return (
-    <Section tone="cream">
+    <Section tone="white">
       <SectionHeading
-        eyebrow="Inside the office"
-        title="See the John Street office before you arrive"
-        description="The front door, waiting room, check-in desk, and treatment floor shown here are the same spaces you will use at your appointment."
+        title="Inside the John Street office"
       />
 
       <ul
         role="list"
-        className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
+        className={`grid gap-5 ${interiorOnly ? 'sm:grid-cols-3' : 'grid-cols-2 lg:grid-cols-4'}`}
       >
-        {photos.map((photo) => (
+        {photos.slice(interiorOnly ? 1 : 0).map((photo) => (
           <li key={photo.src}>
             <figure>
               <div className="relative aspect-[3/4] overflow-hidden rounded-sm bg-brand-sand ring-1 ring-brand-ink/10">
@@ -65,7 +51,7 @@ export function OfficeGallery() {
                   src={photo.src}
                   alt={photo.alt}
                   fill
-                  sizes="(max-width: 1024px) 50vw, 23vw"
+                  sizes={interiorOnly ? '(max-width: 639px) 100vw, (max-width: 1240px) 33vw, 390px' : '(max-width: 1024px) 50vw, 23vw'}
                   className="object-cover"
                 />
               </div>
@@ -79,7 +65,7 @@ export function OfficeGallery() {
 
       <div className="mt-12">
         <LinkButton href="/contact" variant="secondary">
-          Plan your visit
+          Contact the office
         </LinkButton>
       </div>
     </Section>

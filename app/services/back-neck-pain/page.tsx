@@ -14,9 +14,9 @@ import { staticPageClinicalSources } from '@/lib/clinical-sources';
 import { siteConfig } from '@/lib/site-config';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Back Pain Chiropractor Serving the Pee Dee, SC',
+  title: 'Back & Neck Pain Chiropractor in Lake City, SC',
   description:
-    'Back pain chiropractor in Lake City serving the Pee Dee with evaluation and conservative care for low back pain, sciatica, stiffness, and neck pain.',
+    'See Dr. Chucky Jordan in Lake City, SC for back pain, neck stiffness or sciatica. Learn what the exam includes and when to bring prior imaging.',
   path: '/services/back-neck-pain',
 });
 
@@ -73,6 +73,11 @@ const regionalGuides = [
     description: 'Evaluation for stiffness, restricted motion, shoulder-blade pain, and arm symptoms.',
   },
   {
+    href: '/services/headache-migraine-care',
+    title: 'Neck pain with headaches',
+    description: 'What to discuss if neck stiffness and headaches happen together.',
+  },
+  {
     href: '/areas-we-serve',
     title: 'Pee Dee communities served',
     description: 'Directions to BioSpine’s single Lake City office from nearby communities.',
@@ -84,8 +89,8 @@ export default function BackNeckPainPage() {
     <>
       <PageHeader
         eyebrow="Back & neck pain"
-        title="Back pain chiropractor serving Lake City and the Pee Dee"
-        description="A careful exam, a clear explanation, and conservative care planned around how back or neck pain affects work, driving, sleep, and everyday movement."
+        title="Back and neck pain care in Lake City, SC"
+        description="Tell Dr. Jordan where it hurts and which movements bring it on, from turning to check a blind spot to lifting at work."
         booking
         crumbs={[
           { label: 'Home', href: '/' },
@@ -99,7 +104,7 @@ export default function BackNeckPainPage() {
           <div className="lg:col-span-5">
             <SectionHeading
               eyebrow="Start with the cause"
-              title="Pain is a symptom, not a diagnosis"
+              title="What can cause back or neck pain?"
               description="Back and neck pain can come from irritated joints, strained tissue, work habits, an old injury, or a problem that needs referral. The first job is deciding which situation you are dealing with."
             />
           </div>
@@ -174,7 +179,7 @@ export default function BackNeckPainPage() {
 
       <Section tone="ink">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="!text-white">Take the next step</h2>
+          <h2 className="!text-white">Book a back or neck exam</h2>
           <p className="mt-4 text-lg text-slate-300">Visit BioSpine at {siteConfig.address.full}, or contact the office to discuss an appointment.</p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <BookingButton placement="service" size="lg">

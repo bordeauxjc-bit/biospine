@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Section } from '@/components/ui/Section';
 import { getAllPosts } from '@/lib/blog';
-import { SectionLabel } from '@/components/ui/SectionLabel';
 
 /**
  * Typographic post list. The old cards used a placeholder gradient with a
@@ -16,10 +15,9 @@ export function BlogPreview() {
 
   return (
     <Section tone="cream">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 sm:mb-14">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-7 sm:mb-9">
         <div className="max-w-2xl">
-          <SectionLabel className="mb-5">From the blog</SectionLabel>
-          <h2 className="text-balance">Answers for patients, drivers, and local families</h2>
+          <h2 className="text-balance">Patient and driver guides</h2>
         </div>
         <Link
           href="/blog"
@@ -61,7 +59,7 @@ export function BlogPreview() {
               <h3 className="mt-3.5 font-display text-xl sm:text-[1.375rem] font-semibold leading-snug text-brand-ink group-hover:text-brand-green-dark transition-colors text-pretty">
                 {post.title}
               </h3>
-              <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-slate-600 line-clamp-3">
+              <p className="mt-2.5 text-base leading-relaxed text-slate-600">
                 {post.description}
               </p>
             </Link>

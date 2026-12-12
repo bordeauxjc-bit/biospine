@@ -59,7 +59,6 @@ export default async function ConditionGuidePage({ params }: Props) {
   return (
     <>
       <PageHeader
-        eyebrow="Condition guide"
         title={`${condition.name} in Lake City, SC`}
         description={condition.summary}
         booking
@@ -107,9 +106,7 @@ export default async function ConditionGuidePage({ params }: Props) {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <SectionHeading
-              eyebrow="Why it happens"
-              title="Common contributors"
-              description="Several problems can create the same symptom pattern. The exam narrows the list instead of guessing from one complaint."
+              title={`What can contribute to ${condition.shortName.toLowerCase()}?`}
             />
           </div>
           <ul role="list" className="lg:col-span-7">
@@ -180,7 +177,7 @@ export default async function ConditionGuidePage({ params }: Props) {
       <Section tone="white">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <SectionHeading eyebrow="Questions" title={`About ${condition.shortName.toLowerCase()}`} />
+            <SectionHeading title={`Questions about ${condition.shortName.toLowerCase()}`} />
           </div>
           <div className="lg:col-span-8">
             <FaqList faqs={condition.faqs} />

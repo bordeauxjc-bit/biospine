@@ -1,18 +1,17 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { Clock, BadgeCheck, MapPin, Heart, Users } from 'lucide-react';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Section, SectionHeading } from '@/components/ui/Section';
 import { LinkButton } from '@/components/ui/Button';
 import { BookingButton } from '@/components/BookingButton';
-import { Mission } from '@/components/home/Mission';
+import Link from 'next/link';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { doctorSchema, breadcrumbSchema } from '@/components/seo/schemas';
 import { buildMetadata } from '@/lib/seo';
 import { siteConfig } from '@/lib/site-config';
 
 export const metadata: Metadata = buildMetadata({
-  title: `About ${siteConfig.doctor.name}`,
+  title: `${siteConfig.doctor.name}, Lake City Chiropractor`,
   description: `Meet ${siteConfig.doctor.fullName}, ${siteConfig.doctor.credential}. Review his education, credentials, military service, and approach to chiropractic care in Lake City, SC.`,
   path: '/about',
 });
@@ -23,15 +22,13 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="About"
         title={`Meet ${siteConfig.doctor.name}, ${siteConfig.doctor.credential}`}
-        description="Get to know Dr. Jordan, a South Carolina chiropractor and certified DOT Medical Examiner who has served Lake City patients for more than ten years."
+        description="Dr. Jordan has practiced chiropractic in Lake City since 2015. He also performs DOT physicals for commercial drivers."
         booking
         crumbs={[
           { label: 'Home', href: '/' },
           { label: 'About', href: '/about' },
         ]}
       />
-
-      <Mission />
 
       <Section tone="white">
         <div className="grid lg:grid-cols-5 gap-12 lg:gap-16 items-start">
@@ -57,7 +54,7 @@ export default function AboutPage() {
           </div>
 
           <div className="lg:col-span-3 prose-biospine">
-            <h2 className="!mt-0">Practicing since 2015. BioSpine since 2016.</h2>
+            <h2 className="!mt-0">From Mullins to Lake City</h2>
             <p>
               {siteConfig.doctor.name} is a Doctor of Chiropractic and owner of{' '}
               {siteConfig.legalName} at {siteConfig.address.full}. After beginning
@@ -68,7 +65,9 @@ export default function AboutPage() {
               Dr. Jordan treats back and neck pain, sciatica, headache patterns
               linked to the neck, sports and auto injuries, arthritic stiffness,
               and selected chronic tendon problems. He also performs DOT
-              physicals as an FMCSA-listed certified Medical Examiner.
+              physicals as an FMCSA-listed certified Medical Examiner. See{' '}
+              <Link href="/services/dot-physicals#dot-paperwork">DOT exam paperwork</Link> or{' '}
+              <Link href="/locations/lake-city">directions to 214 John Street</Link>.
             </p>
 
             <h3>Education and service</h3>
@@ -82,7 +81,7 @@ export default function AboutPage() {
               2019.
             </p>
             <p>
-              He holds {siteConfig.doctor.license} and National Board of
+              He holds South Carolina chiropractic license #4099 and National Board of
               Chiropractic Examiners certification. His public provider record
               also identifies him by NPI {siteConfig.doctor.npi}.
             </p>
@@ -105,82 +104,12 @@ export default function AboutPage() {
       </Section>
 
       <Section tone="cream">
-        <SectionHeading
-          eyebrow="Our values"
-          title="Four things the office is accountable for"
-        />
-
-        <ul
-          role="list"
-          className="grid md:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-8"
-        >
-          {[
-            {
-              icon: Clock,
-              title: '10+ years experience',
-              text: 'Dr. Jordan began practicing in 2015 and opened BioSpine in Lake City in 2016.',
-            },
-            {
-              icon: Heart,
-              title: 'Exam before treatment',
-              text: 'The history and physical findings decide whether an adjustment belongs in the visit.',
-            },
-            {
-              icon: BadgeCheck,
-              title: 'Plain explanations',
-              text: 'You should know what Dr. Jordan found, what he recommends, and what would make him change the plan.',
-            },
-            {
-              icon: Users,
-              title: 'One local office',
-              text: `Visit Dr. Jordan at ${siteConfig.address.street} in Lake City for your examination and follow-up care.`,
-            },
-          ].map((v) => (
-            <li
-              key={v.title}
-              className="border-t border-brand-ink/15 pt-6"
-            >
-              <v.icon
-                className="h-[1.15rem] w-[1.15rem] text-brand-green"
-                aria-hidden
-              />
-              <h3 className="mt-4 font-display text-lg font-semibold text-brand-ink">
-                {v.title}
-              </h3>
-              <p className="mt-2 text-[0.9375rem] leading-relaxed text-slate-600">
-                {v.text}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section tone="white">
-        <SectionHeading
-          eyebrow="Serving the Pee Dee region"
-          title="Patients drive in from Lake City and nearby Pee Dee towns"
-          description="The names below are communities served by the John Street office, not additional BioSpine locations."
-        />
-        <div className="flex flex-wrap gap-2">
-          {siteConfig.areaServed.map((area) => (
-            <span
-              key={area}
-              className="inline-flex items-center gap-2 rounded border border-brand-green/25 bg-brand-green-pale px-3.5 py-2 text-sm font-medium text-brand-green-dark"
-            >
-              <MapPin className="h-3.5 w-3.5" aria-hidden />
-              {area}
-            </span>
-          ))}
-        </div>
-
-        <div className="mt-12 flex flex-col sm:flex-row gap-4">
-          <BookingButton placement="new-patients" />
-          <LinkButton href="/new-patients" variant="outline">
-            What to expect as a new patient
-          </LinkButton>
-          <LinkButton href="/contact" variant="outline">
-            Contact our office
-          </LinkButton>
+        <SectionHeading title="Visit Dr. Jordan at 214 John Street"
+          description="See the entrance and parking area, check office hours or get directions from your town." />
+        <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+          <BookingButton placement="page-header" />
+          <LinkButton href="/locations/lake-city" variant="outline">See the Lake City office</LinkButton>
+          <LinkButton href="/areas-we-serve" variant="quiet">Directions from nearby towns</LinkButton>
         </div>
       </Section>
 

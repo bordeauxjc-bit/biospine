@@ -60,7 +60,6 @@ export default async function ServiceGuidePage({ params }: Props) {
   return (
     <>
       <PageHeader
-        eyebrow={service.eyebrow}
         title={service.headline}
         description={service.metaDescription}
         booking
@@ -74,14 +73,14 @@ export default async function ServiceGuidePage({ params }: Props) {
       <Section tone="white">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="prose-biospine lg:col-span-6">
-            <h2 className="!mt-0">What Dr. Jordan is evaluating and treating</h2>
+            <h2 className="!mt-0">What Dr. Jordan checks</h2>
             {service.introduction.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
           <aside className="lg:col-span-6" aria-labelledby="common-reasons-heading">
             <h2 id="common-reasons-heading" className="!text-2xl">
-              Common reasons people ask about this care
+              Reasons to schedule an exam
             </h2>
             <ul role="list" className="mt-6 grid gap-3 sm:grid-cols-2">
               {service.commonReasons.map((reason) => (
@@ -104,7 +103,7 @@ export default async function ServiceGuidePage({ params }: Props) {
           <figure className="mt-14 grid items-center gap-7 border-t border-brand-ink/12 pt-10 lg:grid-cols-12 lg:gap-14">
             <div className="relative aspect-[3/4] overflow-hidden rounded-sm bg-brand-sand ring-1 ring-brand-ink/10 lg:col-span-5">
               <Image
-                src="/images/office/chiropractic-adjustment-at-biospine.webp"
+                src="/images/office/dr-jordan-chiropractic-care.webp"
                 alt={`${siteConfig.doctor.name} performing a chiropractic adjustment for a patient at BioSpine in Lake City, SC`}
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"
@@ -127,8 +126,7 @@ export default async function ServiceGuidePage({ params }: Props) {
 
       <Section tone="cream">
         <SectionHeading
-          eyebrow="Your visit"
-          title="How the visit is handled"
+          title="What happens at your appointment"
           description="Discuss your symptoms, review the examination findings, and agree on the next steps with Dr. Jordan."
         />
         <ol className="grid gap-8 lg:grid-cols-3">

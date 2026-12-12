@@ -13,7 +13,7 @@ import { SectionLabel } from '@/components/ui/SectionLabel';
 import { conditionGuides } from '@/lib/conditions';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Conditions We Treat',
+  title: 'Back, Neck & Joint Pain Guides for Lake City, SC',
   description:
     'Detailed guides to low back pain, neck pain, sciatica, headaches, arthritis, sports injuries, whiplash, and posture concerns in Lake City, SC.',
   path: '/conditions',
@@ -57,10 +57,9 @@ export default function ConditionsPage() {
             <li key={condition.slug}>
               <Link
                 href={`/conditions/${condition.slug}`}
-                className="group flex h-full min-h-60 flex-col border-t-2 border-brand-ink bg-white py-6 transition-colors hover:border-brand-green"
+                className="group flex h-full min-h-44 flex-col border-t-2 border-brand-ink bg-white py-6 transition-colors hover:border-brand-green"
               >
-                <p className="label-muted">Condition guide</p>
-                <h2 className="mt-4 !text-2xl transition-colors group-hover:text-brand-green-dark">
+                <h2 className="!text-2xl transition-colors group-hover:text-brand-green-dark">
                   {condition.name}
                 </h2>
                 <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-slate-600">
